@@ -1,0 +1,95 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>Петербург Раскольникова — интерактивная карта</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <style>
+    body { margin:0; padding:0; font-family: Arial, sans-serif; }
+    #map { position:fixed; top:0; bottom:0; right:0; left:0; }
+    .popup-img { max-width:220px; display:block; margin-bottom:8px; }
+    .popup-title { font-weight:bold; margin-bottom:4px; }
+    .quote { font-style:italic; color:#444; margin-top:6px; display:block; }
+  </style>
+</head>
+<body>
+<div id="map"></div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  // Создаём карту
+  var map = L.map('map').setView([59.9285, 30.33], 13);
+
+  // Подключаем OpenStreetMap слой
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  // Маркеры и информация
+  var places = [
+    {
+      "title": "Дом Раскольникова",
+      "coords": [59.9279, 30.3211],
+      "img": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Stolyarny_Lane_house.jpg",
+      "link": "https://ru.wikipedia.org/wiki/Преступление_и_наказание",
+      "desc": "Здесь, по роману, жил Родион Раскольников. Маленькая, тесная комнатка символизировала его замкнутость и внутренний кризис.",
+      "quote": "«Комната его походила более на шкаф, чем на квартиру»."
+    },
+    {
+      "title": "Дом старухи-процентщицы (условное место)",
+      "coords": [59.9251, 30.3175],
+      "img": "https://upload.wikimedia.org/wikipedia/commons/3/39/Old_house_StPetersburg.jpg",
+      "link": "https://ru.wikipedia.org/wiki/Преступление_и_наказание",
+      "desc": "Место убийства старухи-процентщицы — точка невозврата в судьбе героя.",
+      "quote": "«И вот эта старая, отвратительная женщина… с кем, с кем она равняться может?»"
+    },
+    {
+      "title": "Дом Сони Мармеладовой (условное место)",
+      "coords": [59.9265, 30.3220],
+      "img": "https://upload.wikimedia.org/wikipedia/commons/7/78/Old_Petersburg_street.jpg",
+      "link": "https://en.wikipedia.org/wiki/Crime_and_Punishment",
+      "desc": "Жилище Сони — место разговоров о вере, раскаянии и духовном возрождении.",
+      "quote": "«— А ведь я убила себя, не убила ли я себя? — спросила она»."
+    },
+    {
+      "title": "Сенная площадь",
+      "coords": [59.9271, 30.3203],
+      "img": "https://upload.wikimedia.org/wikipedia/commons/1/11/Sennaya_Ploshchad_pen_sketch.jpg",
+      "link": "https://ru.wikipedia.org/wiki/Сенная_площадь",
+      "desc": "Символ бедности, хаоса и социальных контрастов Петербурга.",
+      "quote": "«Толпа, шум, грязь — всё сливалось в его голове»."
+    },
+    {
+      "title": "Благовещенский мост",
+      "coords": [59.934858, 30.289673],
+      "img": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Blagoveshchensky_Bridge_SPb.jpg",
+      "link": "https://en.wikipedia.org/wiki/Annunciation_Bridge",
+      "desc": "Мост через Неву — символ перехода от замысла к действию.",
+      "quote": "«Он остановился посреди моста и взглянул на Неву»."
+    },
+    {
+      "title": "Университет",
+      "coords": [59.9397, 30.3146],
+      "img": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Spb_university.jpg",
+      "link": "https://en.wikipedia.org/wiki/Saint_Petersburg_State_University",
+      "desc": "Петербургский университет: место формирования взглядов Раскольникова.",
+      "quote": "«Он был студентом, и теории его сбивали с толку ещё сильнее»."
+    }
+  ];
+
+  // Добавляем маркеры
+  places.forEach(function(p){
+    var html = '<div class="popup"><img class="popup-img" src="'+p.img+'" alt=""><div class="popup-title">'+p.title+'</div><div>'+p.desc+'</div><span class="quote">'+p.quote+'</span><div style="margin-top:6px;"><a href="'+p.link+'" target="_blank">Подробнее</a></div></div>';
+    L.marker(p.coords).addTo(map).bindPopup(html);
+  });
+
+</script>
+</body>
+</html>
